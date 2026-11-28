@@ -722,3 +722,55 @@ textarea:focus {
 .visitor-message p {
   margin: 0 0 0.5rem;
 }
+
+/* =========================================================
+   EXPERIENCE
+   ========================================================= */
+.experience-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.2rem;
+}
+
+.experience-item {
+  padding: 1.2rem 1.4rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.experience-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+}
+
+.experience-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.experience-date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.experience-org {
+  margin: 0.2rem 0 0.6rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.experience-item ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.experience-item li {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}

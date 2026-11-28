@@ -258,7 +258,7 @@ function setupScrollReveal() {
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll('.section-title, .project-card, .contact-form').forEach((el) => {
+    document.querySelectorAll('.section-title, .project-card, .experience-item, .contact-form').forEach((el) => {
     el.classList.add('reveal');
     observer.observe(el);
   });
