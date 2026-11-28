@@ -457,7 +457,7 @@ function setupTour() {
     highlighted = document.querySelector(step.target);
     highlighted.classList.add('tour-highlight');
 
-    // Highlight one step's element, scroll to it, and fill in the tour card
+    // Tall sections and phone screens scroll to the top so the card at the bottom doesn't cover them
     const isTall = highlighted.offsetHeight > window.innerHeight * 0.5;
     const isSmallScreen = window.innerWidth < 600;
     highlighted.scrollIntoView({
@@ -474,7 +474,7 @@ function setupTour() {
     nextBtn.focus({ preventScroll: true });
   }
 
-  // Highlight one step's element, scroll to it, and fill in the tour card
+  // Skip any step whose element is missing or hidden, so the tour never breaks
   function startTour() {
     steps = TOUR_STEPS.filter((step) => {
       const el = document.querySelector(step.target);
