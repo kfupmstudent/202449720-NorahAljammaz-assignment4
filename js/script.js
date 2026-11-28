@@ -438,6 +438,7 @@ function setupTour() {
   const startBtn = document.getElementById('tourStart');
   if (!card || !startBtn) return;
 
+  // Remember the current step and which element is highlighted
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let steps = [];
   let index = 0;
@@ -448,6 +449,7 @@ function setupTour() {
     highlighted = null;
   }
 
+  // Highlight one step's element, scroll to it, and fill in the tour card
   function showStep(i) {
     clearHighlight();
     index = i;
@@ -455,6 +457,7 @@ function setupTour() {
     highlighted = document.querySelector(step.target);
     highlighted.classList.add('tour-highlight');
 
+    // Highlight one step's element, scroll to it, and fill in the tour card
     const isTall = highlighted.offsetHeight > window.innerHeight * 0.5;
     const isSmallScreen = window.innerWidth < 600;
     highlighted.scrollIntoView({
@@ -471,6 +474,7 @@ function setupTour() {
     nextBtn.focus({ preventScroll: true });
   }
 
+  // Highlight one step's element, scroll to it, and fill in the tour card
   function startTour() {
     steps = TOUR_STEPS.filter((step) => {
       const el = document.querySelector(step.target);
@@ -479,6 +483,7 @@ function setupTour() {
     if (steps.length > 0) showStep(0);
   }
 
+  // Close the tour and save that it was seen, so it won't start again on the next visit
   function endTour() {
     clearHighlight();
     card.hidden = true;
@@ -502,5 +507,6 @@ function setupTour() {
     else if (event.key === 'ArrowLeft') backBtn.click();
   });
 
+  // Start automatically only on a visitor's first visit, after a short delay
   if (!localStorage.getItem('tourDone')) setTimeout(startTour, 1200);
 }
