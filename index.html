@@ -36,6 +36,10 @@
 
       <!-- Dark / light theme toggle (JS feature) -->
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light theme">🌙</button>
+
+      <!-- Restarts the guided tour -->
+      <button class="tour-start" id="tourStart" type="button" aria-label="Start the guided tour"
+        title="Take the tour">?</button>
     </nav>
   </header>
 
@@ -331,6 +335,17 @@
     <p>&copy; <span id="year"></span> Norah Aljammaz. Built with HTML, CSS &amp; JavaScript.</p>
     <p class="visit-timer">You've been here for <span id="visitTime">0:00</span></p>
   </footer>
+    <!-- ============ GUIDED TOUR CARD ============ -->
+  <div class="tour-card" id="tourCard" role="dialog" aria-labelledby="tourTitle" aria-describedby="tourText" hidden>
+    <p class="tour-count" id="tourCount"></p>
+    <h3 id="tourTitle"></h3>
+    <p id="tourText"></p>
+    <div class="tour-buttons">
+      <button type="button" class="text-btn" id="tourSkip">Skip tour</button>
+      <button type="button" class="btn btn-outline" id="tourBack">Back</button>
+      <button type="button" class="btn btn-primary" id="tourNext">Next</button>
+    </div>
+  </div>
 
   <script src="js/script.js"></script>
 </body>

@@ -133,7 +133,8 @@ ul {
   color: var(--accent);
 }
 
-.theme-toggle {
+.theme-toggle,
+.tour-start {
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
@@ -407,6 +408,12 @@ textarea:focus {
 
   .nav-toggle {
     display: flex;
+    order: 1;
+  }
+
+  /* Push the theme and tour buttons to the right, with the menu button last */
+  .theme-toggle {
+    margin-left: auto;
   }
 
   .nav-links {
@@ -773,4 +780,61 @@ textarea:focus {
 .experience-item li {
   margin-bottom: 0.35rem;
   font-size: 0.95rem;
+}
+
+/* =========================================================
+   GUIDED TOUR
+   ========================================================= */
+.tour-start {
+  font-weight: 700;
+}
+
+/* The highlighted element: a ring around it and a dark shadow over the rest of the page */
+.tour-highlight {
+  position: relative;
+  z-index: 60;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 4px var(--accent), 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  scroll-margin-top: 90px;
+}
+
+.tour-card {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: min(380px, calc(100% - 2rem));
+  padding: 1.2rem 1.3rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.tour-card h3 {
+  margin: 0 0 0.4rem;
+}
+
+.tour-card p {
+  margin: 0 0 1rem;
+}
+
+.tour-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tour-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tour-buttons .text-btn {
+  margin: 0 auto 0 0;
+}
+
+.tour-buttons .btn {
+  padding: 0.5rem 1rem;
 }

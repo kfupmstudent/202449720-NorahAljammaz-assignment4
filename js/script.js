@@ -5,6 +5,44 @@
 // validation feedback (no backend — front-end only).
 // =========================================================
 const GITHUB_USERNAME = 'kfupmstudent';
+// Steps of the guided tour: which element to highlight and what to say about it
+const TOUR_STEPS = [
+  {
+    target: '.hero-actions',
+    title: 'Welcome!',
+    text: 'This quick tour shows you around. Start here to see my work, get in touch, or download my CV.',
+  },
+  {
+    target: '.visitor-panel',
+    title: 'Make it yours',
+    text: "Tell me your name and why you're visiting. The greeting and suggestions change, and the site remembers you next time.",
+  },
+  {
+    target: '.experience-list',
+    title: 'Experience',
+    text: 'My consulting and leadership roles alongside my software engineering degree.',
+  },
+  {
+    target: '.project-controls',
+    title: 'Find a project',
+    text: 'Filter projects by type, search them, or sort them by date or name.',
+  },
+  {
+    target: '#github',
+    title: 'Live from GitHub',
+    text: 'My latest repositories, loaded live from the GitHub API.',
+  },
+  {
+    target: '#contactForm',
+    title: 'Say hi',
+    text: 'Send me a message. Every field is checked before it is sent.',
+  },
+  {
+    target: '#tourStart',
+    title: "That's it!",
+    text: 'You can switch to dark mode with the moon button, and replay this tour any time with the ? button.',
+  },
+];
 // Message, link text and action shown for each "What brings you here?" choice
 const VISITOR_MESSAGES = {
   recruiter: {
@@ -36,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadRepos();
   setupScrollReveal();
   setupVisitTimer();
-
+  setupTour();
 });
 
 // ---- Footer year -----------------------------------------
@@ -258,7 +296,7 @@ function setupScrollReveal() {
     });
   }, { threshold: 0.1 });
 
-    document.querySelectorAll('.section-title, .project-card, .experience-item, .contact-form').forEach((el) => {
+  document.querySelectorAll('.section-title, .project-card, .experience-item, .contact-form').forEach((el) => {
     el.classList.add('reveal');
     observer.observe(el);
   });
@@ -386,4 +424,83 @@ function showVisitorMessage() {
   link.textContent = message.linkText;
   link.href = message.href || '#projects';
   box.hidden = false;
+}
+
+// ---- Guided tour ----
+function setupTour() {
+  const card = document.getElementById('tourCard');
+  const count = document.getElementById('tourCount');
+  const title = document.getElementById('tourTitle');
+  const text = document.getElementById('tourText');
+  const backBtn = document.getElementById('tourBack');
+  const nextBtn = document.getElementById('tourNext');
+  const skipBtn = document.getElementById('tourSkip');
+  const startBtn = document.getElementById('tourStart');
+  if (!card || !startBtn) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let steps = [];
+  let index = 0;
+  let highlighted = null;
+
+  function clearHighlight() {
+    if (highlighted) highlighted.classList.remove('tour-highlight');
+    highlighted = null;
+  }
+
+  function showStep(i) {
+    clearHighlight();
+    index = i;
+    const step = steps[i];
+    highlighted = document.querySelector(step.target);
+    highlighted.classList.add('tour-highlight');
+
+    const isTall = highlighted.offsetHeight > window.innerHeight * 0.5;
+    const isSmallScreen = window.innerWidth < 600;
+    highlighted.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: isTall || isSmallScreen ? 'start' : 'center',
+    });
+
+    count.textContent = `Step ${i + 1} of ${steps.length}`;
+    title.textContent = step.title;
+    text.textContent = step.text;
+    backBtn.hidden = i === 0;
+    nextBtn.textContent = i === steps.length - 1 ? 'Finish' : 'Next';
+    card.hidden = false;
+    nextBtn.focus({ preventScroll: true });
+  }
+
+  function startTour() {
+    steps = TOUR_STEPS.filter((step) => {
+      const el = document.querySelector(step.target);
+      return el && el.getClientRects().length > 0;
+    });
+    if (steps.length > 0) showStep(0);
+  }
+
+  function endTour() {
+    clearHighlight();
+    card.hidden = true;
+    localStorage.setItem('tourDone', 'yes');
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (index < steps.length - 1) showStep(index + 1);
+    else endTour();
+  });
+  backBtn.addEventListener('click', () => {
+    if (index > 0) showStep(index - 1);
+  });
+  skipBtn.addEventListener('click', endTour);
+  startBtn.addEventListener('click', startTour);
+
+  document.addEventListener('keydown', (event) => {
+    if (card.hidden) return;
+    if (event.key === 'Escape') endTour();
+    else if (event.key === 'ArrowRight') nextBtn.click();
+    else if (event.key === 'ArrowLeft') backBtn.click();
+  });
+
+  if (!localStorage.getItem('tourDone')) setTimeout(startTour, 1200);
 }
