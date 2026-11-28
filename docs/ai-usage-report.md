@@ -17,7 +17,8 @@
   - **Presentation:** the four presentation slides (`presentation/slides.pdf`) and a talking script.
 
 No other AI tools were used in this assignment. I recorded and narrated the demo video myself, with no AI
-voice-over or AI video editing.
+voice-over or AI video editing. Claude only converted the finished recording from .mov to .mp4 to fit
+GitHub's file size limit (A07).
 
 ## Carried Over from Earlier Assignments
 This assignment starts from my Assignment 3 portfolio. The AI use for that work was declared in the
@@ -34,6 +35,7 @@ Assignment 1, 2, and 3 reports and is not repeated here.
 | A04 | Claude (Claude Opus 5.5) | 2026-11-28 | First draft of this report | `docs/ai-usage-report.md` | Checked the log against the conversation and my commits. |
 | A05 | Claude (Claude Opus 5.5) | 2026-11-28 | Presentation slides (4 slides, PDF) | `presentation/slides.pdf` | Checked each slide against my site and the presentation structure in the assignment. |
 | A06 | Claude (Claude Opus 5.5) | 2026-11-28 | Talking script for the video | None (used for recording only) | Practised it and said it in my own words while recording the demo. |
+| A07 | Claude (Claude Opus 5.5) | 2026-11-28 | Converted my screen recording from .mov to .mp4 and reduced its size to fit GitHub's 100 MB limit | `presentation/demo-video.mp4` | No content was changed. I watched the converted video to check it plays fully with clear picture and sound. |
 
 ## Benefits & Challenges
 **Benefits:**
@@ -75,7 +77,7 @@ Assignment 1, 2, and 3 reports and is not repeated here.
   ENGL 214 assignment was removed.
 - Commits with AI-assisted code end with `Assisted-by: Claude (Claude Opus 5.5)`. My own formatting commits
   have no AI credit.
-- The full conversation (C01) and the AI-generated files before my edits (A01–A06) are in the AI Evidence ZIP
+- The full conversation (C01) and the AI-generated files before my edits (A01–A07) are in the AI Evidence ZIP
   submitted on Blackboard (`202449720-NorahAljammaz-assignment4-ai-evidence.zip`). They are not committed to
   this repository.
 
